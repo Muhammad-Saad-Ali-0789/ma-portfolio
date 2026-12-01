@@ -307,7 +307,7 @@ const pageMarkup = `
 
   <footer className="footer">
   <div className="wrap footer__inner">
-  <p>&copy; <span id="2026"></span> MARYAM ALI · Pharm D Student</p>
+  <p>&copy; <span id="year"></span> MARYAM ALI · Pharm D Student</p>
   <a href="#home" className="to-top" aria-label="Back to top"><i className="fa-solid fa-arrow-up"></i></a>
   </div>
   </footer>
@@ -468,9 +468,9 @@ function App(){
     addEventListener("mousemove",glowMove);
 
     const form=root.getElementById("contact-form");
-    const submit=e=>{e.preventDefault();const name=root.getElementById("MARYAM ALI")?.value.trim()||"",email=root.getElementById("email")?.value.trim()||"",message=root.getElementById("message")?.value.trim()||"";const subject=encodeURIComponent("Hiring enquiry from "+name),body=encodeURIComponent(message+"\n\nFrom: "+name+" ("+email+")");location.href="mailto:maryam.akbar386@gmail.com?subject="+subject+"&body="+body};
+    const submit=e=>{e.preventDefault();const name=root.getElementById("name")?.value.trim()||"",email=root.getElementById("email")?.value.trim()||"",message=root.getElementById("message")?.value.trim()||"";const subject=encodeURIComponent("Hiring enquiry from "+name),body=encodeURIComponent(message+"\n\nFrom: "+name+" ("+email+")");location.href="mailto:maryam.akbar386@gmail.com?subject="+subject+"&body="+body};
     form?.addEventListener("submit",submit);
-    const year=root.getElementById("2028");if(year)year.textContent=new Date().getFullYear();
+    const year=root.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 
     return ()=>{cleanup3d();clearTimeout(timer);removeEventListener("scroll",onScroll);navToggle?.removeEventListener("click",menuClick);langToggle?.removeEventListener("click",languageClick);removeEventListener("mousemove",glowMove);linkHandlers.forEach(([el,fn])=>el.removeEventListener("click",fn));spy.disconnect();revealObs.disconnect();counterObs.disconnect();tilt.forEach(([el,m,l])=>{el.removeEventListener("mousemove",m);el.removeEventListener("mouseleave",l)});form?.removeEventListener("submit",submit)};
   },[lang]);
